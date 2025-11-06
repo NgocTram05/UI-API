@@ -12,7 +12,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun EmptyView() {
+fun EmptyView(message: String = "No Tasks Yet!") {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -20,9 +20,14 @@ fun EmptyView() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(Icons.Default.EventBusy, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(80.dp))
+        Icon(
+            Icons.Default.EventBusy,
+            contentDescription = null,
+            tint = Color.Gray,
+            modifier = Modifier.size(80.dp)
+        )
         Spacer(Modifier.height(16.dp))
-        Text("No Tasks Yet!", fontWeight = FontWeight.Bold)
+        Text(message, fontWeight = FontWeight.Bold)
         Text("Stay productive — add something to do", color = Color.Gray)
     }
 }
